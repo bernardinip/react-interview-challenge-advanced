@@ -13,12 +13,9 @@
   font-family: inherit;
 }
 
+/* FIX: il selettore originale era :not(.disabled), una classe che nessuno imposta.
+   I pulsanti disabilitati (pagina dei risultati) reagivano ancora all'hover. */
 .answer-button:hover:not(.invalid):not(:disabled) {
-  background-color: green;
-  color: white;
-}
-
-.answer-button.checked {
   background-color: green;
   color: white;
 }
@@ -27,6 +24,12 @@
   cursor: default;
 }
 
+.answer-button.checked {
+  background-color: green;
+  color: white;
+}
+
+/* Viene dopo .checked: a parità di specificità vince il rosso. */
 .answer-button.invalid {
   background-color: red;
   border-color: red;
