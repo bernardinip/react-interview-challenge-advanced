@@ -26,14 +26,10 @@ export const QuestionsContainer = (props: QuestionsContainer) => {
     <>
       {questionsInfoForQuiz.map((questionInfo) => (
         <QuestionAnswersContainer
-          // [INTERVISTATORE] Key sul testo della domanda: regge perché le 5 domande sono diverse,
-          // ma un id stabile generato in fase di trasformazione (TODO 5) sarebbe più robusto.
           key={questionInfo.question}
           question={questionInfo.question}
           correctAnswer={questionInfo.correctAnswer}
           answers={questionInfo.answers}
-          // FIX: il fallback era la stringa "invalid": se una risposta fosse stata
-          // letteralmente "invalid" sarebbe risultata selezionata. Stringa vuota = nessuna scelta.
           selectedAnswer={selectedAnswersDict[questionInfo.question] ?? ""}
           handleSelect={(answer) => handleSelect(answer, questionInfo)}
         />

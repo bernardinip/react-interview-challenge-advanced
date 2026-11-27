@@ -13,28 +13,14 @@ export const QuizInfoSelector = (props: QuizSelectorProps) => {
   const [validationError, setValidationError] = useState<string>();
 
   const handleSubmit: React.FormEventHandler<HTMLFormElement> = (event) => {
-    // TODO 7. Validate and submit the selected quiz settings.
-    // Prevent the browser's default form navigation; a reload would discard this SPA's in-memory state.
-    // Do not start quiz loading while either selection is absent, or the request can use incomplete settings.
-    //
-    // [INTERVISTATORE] Il TODO dice "using your preferred library or implementation": tre risposte valide.
-    //   a) form non controllato + FormData (scelta qui: le select sono già non controllate,
-    //      nessuno stato aggiuntivo e nessun re-render a ogni cambio);
-    //   b) select controllate con useState;
-    //   c) libreria (react-hook-form, Formik): accettabile se motivata, eccessiva per due campi.
-    // Errore da notare: dimenticare preventDefault (la pagina si ricarica e lo stato si perde).
+    // TODO 7
     event.preventDefault();
 
     const formData = new FormData(event.currentTarget);
     const category = String(formData.get("category") ?? "");
     const difficulty = String(formData.get("difficulty") ?? "");
 
-    // FIX (validazione inefficace): in origine l'opzione "Select a category" aveva valore "-1"
-    // e "Select difficulty" non aveva value (quindi valeva il suo testo). Entrambi sono stringhe
-    // non vuote: il controllo `!category || !difficulty` passava e partiva una richiesta
-    // con category=-1, che l'API rifiuta. Ora i placeholder hanno value="" e sono disabilitati.
     if (!category || !difficulty) {
-      // FIX: messaggio inline invece di alert(), che blocca la pagina e non è accessibile.
       setValidationError("Please select both category and difficulty.");
       return;
     }
@@ -45,13 +31,10 @@ export const QuizInfoSelector = (props: QuizSelectorProps) => {
 
   return (
     <form onSubmit={handleSubmit} noValidate>
-      {/* [INTERVISTATORE] Mancano le <label>: spunto di accessibilità per chi dichiara WCAG. */}
       <select
         id="categorySelect"
         name="category"
         aria-label="Category"
-        // FIX: defaultValue era "Select", un valore che non corrisponde a nessuna option
-        // (React mostrava comunque la prima, ma è un errore latente).
         defaultValue=""
       >
         <option value="" disabled>

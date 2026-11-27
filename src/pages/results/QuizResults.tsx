@@ -8,8 +8,6 @@ export interface QuizResultsState {
   results: QuizResultDict;
 }
 
-// FIX (tipizzazione): location.state è `any` (o `unknown`). Una type guard evita di fidarsi
-// ciecamente di dati che possono mancare o arrivare in forma diversa.
 const isQuizResultsState = (state: unknown): state is QuizResultsState =>
   typeof state === "object" &&
   state !== null &&
@@ -24,11 +22,7 @@ export const QuizResults = () => {
     navigate("/");
   };
 
-  // TODO 9. Read quiz data passed from the previous page.
-  //
-  // [INTERVISTATORE] Prova pratica: chiedere al candidato di ricaricare la pagina /results.
-  // Lo state del router si perde: come gestisce il caso? (redirect, messaggio, persistenza).
-  // FIX: in origine si mostrava "You scored 0 out of 0" su sfondo rosso. Ora si torna alla home.
+  // TODO 9
   if (!isQuizResultsState(location.state)) {
     return <Navigate to="/" replace />;
   }
@@ -46,10 +40,6 @@ export const QuizResults = () => {
     ([question, answer]) => questionsDict[question] === answer
   ).length;
 
-  // FIX: era un useMemo dopo il quale ora c'è un return anticipato (il redirect sopra):
-  // un hook dopo un return condizionale viola le Rules of Hooks. Il calcolo è banale,
-  // quindi basta una funzione pura senza memoizzazione.
-  // [INTERVISTATORE] Domanda: "Perché non posso mettere un hook dopo un if con return?"
   const resultClassName =
     correctQuestions < 2
       ? "results bad"

@@ -7,7 +7,7 @@ export const TRIVIA_DIFFICULTIES = {
   Hard: "hard",
 } as const;
 
-export const OPEN_T_DB_RATE_LIMIT = 5 * 1000; // 5 seconds in milliseconds
+export const OPEN_T_DB_RATE_LIMIT = 5 * 1000;
 
 export const OpenTDBErrorCodes = {
   0: "Success Returned results successfully.",
