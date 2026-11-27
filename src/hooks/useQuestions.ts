@@ -39,9 +39,19 @@ export const useQuestions = (
   amount = 5
 ): FetchHookReturn<QuestionsResponse> => {
   // TODO 2. Pass request parameters to the shared fetch hook.
-  // useFetch's effect depends on params, so creating this object inline would give it a new identity
-  // on every render and restart the request, clearing the current data and showing loading again.
-  // Memoizing by the actual query values only refetches when category, difficulty, or amount changes.
+  // useFetch depends on the identity of `params`. If this object is created inline,
+  // every render produces a different reference, so the effect runs after every render.
+  //
+  // This is a correctness issue, not a performance optimization or result caching:
+  // when a request completes, setData triggers a render; that render changes `params`;
+  // the effect starts another request and clears the current data. This creates an
+  // asynchronous fetch/render loop: not an infinite synchronous React render, but a
+  // repeated cycle after every request completes.
+  //
+  // `useMemo` is one way to provide stable request identity. It preserves the reference
+  // while the query values are unchanged and only creates a new one when a refetch is
+  // actually required. A custom fetch hook could alternatively depend on the primitive
+  // values or a serialized key, but the inline object must not become an effect dependency.
   //
   // [INTERVISTATORE] È il TODO più rivelatore del livello. Nello starter i parametri sono
   // già passati come oggetto inline: funziona "a vista", ma provoca un loop di richieste
