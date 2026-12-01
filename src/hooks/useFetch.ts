@@ -35,6 +35,31 @@ export function useFetch<TData, TParams = unknown, TError = Error>(
   // Errori tipici: async direttamente come callback di useEffect; dipendenze mancanti;
   // nessun cleanup. Domanda di follow-up: "Cosa succede se la seconda richiesta
   // risponde prima della prima?"
+  //
+  // [INTERVISTATORE] Alternativa completa con `.then()` invece di async/await:
+  // useEffect(() => {
+  //   let ignore = false;
+  //
+  //   setData(undefined);
+  //   setError(undefined);
+  //   setLoading(true);
+  //
+  //   callback(params)
+  //     .then((result) => {
+  //       if (!ignore) setData(result);
+  //     })
+  //     .catch((err) => {
+  //       const normalized = err instanceof Error ? err : new Error(String(err));
+  //       if (!ignore) setError(normalized as TError);
+  //     })
+  //     .finally(() => {
+  //       if (!ignore) setLoading(false);
+  //     });
+  //
+  //   return () => {
+  //     ignore = true;
+  //   };
+  // }, [callback, params]);
   useEffect(() => {
     // FIX (race condition): la versione originale non aveva cleanup.
     // Se i parametri cambiavano mentre una richiesta era in corso, la risposta più lenta

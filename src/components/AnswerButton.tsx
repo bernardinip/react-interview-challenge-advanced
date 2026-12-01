@@ -31,8 +31,13 @@ export const AnswerButton = (props: AnswerButtonProps) => {
   // Reuse the same button for quiz selection and results; results mode marks the correct choice
   // and leaves an incorrect selection distinguishable from it.
   //
-  // [INTERVISTATORE] Accettabili: template string, array + filter(Boolean).join(" "),
-  // o una libreria come clsx. Da evitare spazi doppi o "undefined" nella classe.
+  // [INTERVISTATORE] Espressioni alternative valide per const className:
+  // 1) `["answer-button", isChecked && "checked", isInvalid && "invalid"].filter(Boolean).join(" ")`
+  // 2) `\`answer-button${isChecked ? " checked" : ""}${isInvalid ? " invalid" : ""}\``
+  // 3) `"answer-button" + (isChecked ? " checked" : "") + (isInvalid ? " invalid" : "")`
+  // 4) `["answer-button", ...(isChecked ? ["checked"] : []), ...(isInvalid ? ["invalid"] : [])].join(" ")`
+  // 5) `clsx("answer-button", { checked: isChecked, invalid: isInvalid })` (se clsx è installato)
+  // Sono tutte equivalenti; da evitare spazi doppi oppure le stringhe "false" o "undefined".
   const className = ["answer-button", isChecked && "checked", isInvalid && "invalid"]
     .filter(Boolean)
     .join(" ");
