@@ -23,6 +23,31 @@ export const QuizInfoSelector = (props: QuizSelectorProps) => {
     //   b) select controllate con useState;
     //   c) libreria (react-hook-form, Formik): accettabile se motivata, eccessiva per due campi.
     // Errore da notare: dimenticare preventDefault (la pagina si ricarica e lo stato si perde).
+    //
+    // [INTERVISTATORE] Alternative valide:
+    // 1) Lettura dei campi da `FormData`:
+    // const formData = new FormData(event.currentTarget);
+    // const categoryId = String(formData.get("category") ?? "");
+    // const difficulty = String(formData.get("difficulty") ?? "");
+    // if (!categoryId || !difficulty) {
+    //   setValidationError("Please select both category and difficulty.");
+    //   return;
+    // }
+    // onSubmit({ categoryId, difficulty });
+    //
+    // 2) Lettura dei controlli nominati:
+    // const form = event.currentTarget;
+    // const categoryId = (form.elements.namedItem("category") as HTMLSelectElement).value;
+    // const difficulty = (form.elements.namedItem("difficulty") as HTMLSelectElement).value;
+    // if (categoryId && difficulty) onSubmit({ categoryId, difficulty });
+    //
+    // 3) Select controllate:
+    // const [categoryId, setCategoryId] = useState("");
+    // const [difficulty, setDifficulty] = useState("");
+    // onSubmit solo dopo `categoryId && difficulty`; ogni select usa
+    // `value` e `onChange={(event) => setCategoryId(event.target.value)}`.
+    //
+    // `event.preventDefault()` deve essere eseguito in tutte le varianti.
     event.preventDefault();
 
     const formData = new FormData(event.currentTarget);

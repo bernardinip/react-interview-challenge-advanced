@@ -33,6 +33,43 @@ export const QuestionAnswersContainer = (
   //   - isCorrect solo in modalità risultati: altrimenti si rivela la risposta durante il quiz
   //     (visibile anche dai React DevTools: domanda bonus sulla "sicurezza" lato client).
   //   - handleToggle assente nei risultati, così il pulsante è read-only.
+  //
+  // [INTERVISTATORE] Alternative valide per generare AnswerButton:
+  // 1) JSX diretto con callback:
+  // answers.map((answer) => (
+  //   <AnswerButton
+  //     key={answer}
+  //     name={answer}
+  //     isSelected={selectedAnswer === answer}
+  //     isCorrect={showResults ? correctAnswer === answer : undefined}
+  //     handleToggle={
+  //       handleSelect && !showResults ? () => handleSelect(answer) : undefined
+  //     }
+  //   />
+  // ))
+  //
+  // 2) Handler creato una volta per mappa e props derivate:
+  // answers.map((answer) => {
+  //   const selectAnswer = () => handleSelect?.(answer);
+  //   return (
+  //     <AnswerButton
+  //       key={answer}
+  //       name={answer}
+  //       isSelected={selectedAnswer === answer}
+  //       isCorrect={showResults ? correctAnswer === answer : undefined}
+  //       handleToggle={!showResults && handleSelect ? selectAnswer : undefined}
+  //     />
+  //   );
+  // })
+  //
+  // 3) Se AnswerButton espone `answer`, può derivare il closure internamente:
+  // <AnswerButton
+  //   answer={answer}
+  //   selectedAnswer={selectedAnswer}
+  //   correctAnswer={showResults ? correctAnswer : undefined}
+  //   onSelect={showResults ? undefined : handleSelect}
+  // />
+  // L'opzione 3 richiede di cambiare coerentemente le props di AnswerButton.
   return (
     <div className="question">
       <h2>{question}</h2>

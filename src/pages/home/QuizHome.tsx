@@ -34,6 +34,26 @@ export const QuizHome = () => {
     //   - Context o store (Redux, Zustand): sopravvive alla navigazione, non al refresh;
     //   - sessionStorage: sopravvive al refresh della scheda.
     // Un senior dovrebbe citare almeno due alternative con i rispettivi limiti.
+    //
+    // [INTERVISTATORE] Alternative valide per il passaggio:
+    // 1) State del router:
+    // navigate("/results", {
+    //   state: { questions: data.questionsInfo, results: data.results },
+    // });
+    //
+    // 2) `sessionStorage`, se il risultato deve sopravvivere al refresh:
+    // const state = { questions: data.questionsInfo, results: data.results };
+    // sessionStorage.setItem("quiz-results", JSON.stringify(state));
+    // navigate("/results");
+    //
+    // 3) Store globale (Context/Redux/Zustand):
+    // saveQuizResults({ questions: data.questionsInfo, results: data.results });
+    // navigate("/results");
+    //
+    // 4) URL:
+    // const state = encodeURIComponent(JSON.stringify(data));
+    // navigate(`/results?quiz=${state}`);
+    // Utile per link condivisibili, ma espone i dati e può rendere l'URL molto lungo.
     const state: QuizResultsState = {
       questions: data.questionsInfo,
       results: data.results,

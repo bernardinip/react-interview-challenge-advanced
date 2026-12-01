@@ -37,6 +37,40 @@ export const QuestionsSelector = (props: QuizSelectorProps) => {
   //     "Cosa succede se togli useMemo?"
   //   - Decodificare TUTTO ciò che poi viene confrontato: domanda, risposte E risposta corretta.
   //   - Alternativa valida: trasformare i dati una volta sola nel fetcher, fuori dal render.
+  //
+  // [INTERVISTATORE] Alternative valide (mantenere stabile l'ordine casuale):
+  // 1) Trasformazione memoizzata con `for...of`:
+  // const questionsInfoForQuiz = useMemo(() => {
+  //   const result: QuestionInfoQuiz[] = [];
+  //   for (const item of questionsInfo?.results ?? []) {
+  //     result.push({
+  //       question: decodeHtml(item.question),
+  //       correctAnswer: decodeHtml(item.correct_answer),
+  //       answers: randomizeArray([item.correct_answer, ...item.incorrect_answers])
+  //         .map(decodeHtml),
+  //     });
+  //   }
+  //   return result;
+  // }, [questionsInfo]);
+  //
+  // 2) `reduce` memoizzato:
+  // const questionsInfoForQuiz = useMemo(
+  //   () =>
+  //     (questionsInfo?.results ?? []).reduce<QuestionInfoQuiz[]>((list, item) => {
+  //       list.push({
+  //         question: decodeHtml(item.question),
+  //         correctAnswer: decodeHtml(item.correct_answer),
+  //         answers: randomizeArray([item.correct_answer, ...item.incorrect_answers])
+  //           .map(decodeHtml),
+  //       });
+  //       return list;
+  //     }, []),
+  //   [questionsInfo]
+  // );
+  //
+  // 3) Trasformare il payload nel fetcher, così il render riceve già il formato UI.
+  // In tal caso memoizzare qui non è necessario, ma i dati trasformati devono avere
+  // un'identità stabile e l'ordine delle risposte non deve essere rimescolato a ogni render.
   const questionsInfoForQuiz: QuestionInfoQuiz[] = useMemo(() => {
     return (
       questionsInfo?.results.map((questionInfo) => {
@@ -102,6 +136,27 @@ export const QuestionsSelector = (props: QuizSelectorProps) => {
     //     precedente. Domanda: "Quando è indispensabile la forma funzionale?"
     // Variante: cliccando di nuovo la stessa risposta la si potrebbe deselezionare (toggle);
     // il README dice che resta evidenziata, quindi non è richiesto.
+    //
+    // [INTERVISTATORE] Alternative valide:
+    // 1) Forma funzionale con `Object.assign`:
+    // setSelectedAnswersDict((prev) =>
+    //   Object.assign({}, prev, { [questionInfo.question]: answer })
+    // );
+    //
+    // 2) Copia esplicita del precedente stato:
+    // setSelectedAnswersDict((prev) => {
+    //   const next = { ...prev };
+    //   next[questionInfo.question] = answer;
+    //   return next;
+    // });
+    //
+    // 3) Calcolata direttamente dall'oggetto corrente:
+    // setSelectedAnswersDict({
+    //   ...selectedAnswersDict,
+    //   [questionInfo.question]: answer,
+    // });
+    // Valida per interazioni singole, ma la forma funzionale è più robusta con
+    // aggiornamenti ravvicinati o concorrenti.
     setSelectedAnswersDict((prev) => ({
       ...prev,
       [questionInfo.question]: answer,

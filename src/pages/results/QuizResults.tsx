@@ -29,6 +29,28 @@ export const QuizResults = () => {
   // [INTERVISTATORE] Prova pratica: chiedere al candidato di ricaricare la pagina /results.
   // Lo state del router si perde: come gestisce il caso? (redirect, messaggio, persistenza).
   // FIX: in origine si mostrava "You scored 0 out of 0" su sfondo rosso. Ora si torna alla home.
+  //
+  // [INTERVISTATORE] Alternative valide:
+  // 1) Lettura diretta dopo una type guard:
+  // if (!isQuizResultsState(location.state)) {
+  //   return <Navigate to="/" replace />;
+  // }
+  // const { questions, results } = location.state;
+  //
+  // 2) Ripristino da `sessionStorage`, se il mittente lo ha salvato:
+  // const rawState = sessionStorage.getItem("quiz-results");
+  // const storedState: unknown = rawState ? JSON.parse(rawState) : undefined;
+  // const state = isQuizResultsState(location.state)
+  //   ? location.state
+  //   : storedState;
+  // if (!isQuizResultsState(state)) return <Navigate to="/" replace />;
+  // const { questions, results } = state;
+  //
+  // 3) Lettura da Context/Redux/Zustand:
+  // const state = useQuizResults();
+  // if (!isQuizResultsState(state)) return <Navigate to="/" replace />;
+  // const { questions, results } = state;
+  // Le alternative 2 e 3 richiedono la corrispondente scrittura alla partenza.
   if (!isQuizResultsState(location.state)) {
     return <Navigate to="/" replace />;
   }

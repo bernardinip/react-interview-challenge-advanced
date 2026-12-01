@@ -59,6 +59,28 @@ export const useQuestions = (
   // Un senior deve accorgersene da solo e spiegare l'identità referenziale.
   // Alternative accettabili: passare primitive come dipendenze, oppure una chiave stringa.
   // Follow-up: "Con TanStack Query come lo risolveresti?" (queryKey con i valori).
+  //
+  // [INTERVISTATORE] Alternative valide:
+  // 1) Oggetto memoizzato:
+  // const params = useMemo(
+  //   () => ({ categoryId, difficulty, amount }),
+  //   [categoryId, difficulty, amount]
+  // );
+  // return useFetch(getQuestionsRateLimited, params);
+  //
+  // 2) useFetch modificato per accettare primitive:
+  // return useFetch(
+  //   () => getQuestionsRateLimited({ categoryId, difficulty, amount }),
+  //   [categoryId, difficulty, amount]
+  // );
+  //
+  // 3) Chiave serializzata stabile, con ricostruzione dei parametri nel callback:
+  // const queryKey = JSON.stringify({ categoryId, difficulty, amount });
+  // return useFetch(queryKey, () => {
+  //   const params: QuestionParams = JSON.parse(queryKey);
+  //   return getQuestionsRateLimited(params);
+  // });
+  // Le opzioni 2 e 3 richiedono che useFetch supporti esplicitamente queste API.
   const params: QuestionParams = useMemo(
     () => ({
       categoryId,
